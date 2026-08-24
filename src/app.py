@@ -204,6 +204,13 @@ with tab_workspace:
         </div>
         """, unsafe_allow_html=True)
 
+    # Rule Checker JSON Display
+    st.markdown("##### 🧾 Rule Checker Output")
+    st.info("Deterministic rule engine results — shown as a parsed, browsable tree below.")
+
+    with st.expander("View Parsed JSON", expanded=False):
+        st.json(rule_results, expanded=2)
+
     # STEP 3: AI STRUCTURED DIAGNOSIS
     st.markdown('<div class="step-header"><div class="step-number">3</div><div class="step-title">AI Structured Diagnosis</div></div>', unsafe_allow_html=True)
     
@@ -233,18 +240,19 @@ with tab_workspace:
         render_evidence_strength_meter(diag_res['evidence_strength']['rating'], diag_res['evidence_strength']['score'])
 
     col_ev, col_alt = st.columns([1, 1])
-    with col_ev:
-        st.markdown("##### 📌 Verbatim Evidence Supporting Diagnosis")
-        for ev_item in ai_diag.get("evidence", []):
-            st.markdown(f"- <code>{ev_item}</code>", unsafe_allow_html=True)
-    with col_alt:
-        st.markdown("##### 🔀 Evidence-Supported Alternative Hypotheses")
-        alts = ai_diag.get("alternative_hypotheses", [])
-        if alts:
-            for alt in alts:
-                st.markdown(f"- **{alt['cause']}** ({int(alt['confidence']*100)}%): *{alt['reason']}*")
-        else:
-            st.caption("No significant alternative hypotheses supported by evidence.")
+    # AI JSON Diagnosis Display
+    st.markdown("##### 🧾 AI Diagnosis")
+    st.info("Generated JSON diagnosis from the AI reasoning engine — shown as raw text and as a parsed, browsable tree below.")
+
+    # st.text_area(
+    #     "AI JSON diagnosis",
+    #     value=json.dumps(ai_diag, indent=2),
+    #     height=250,
+    #     disabled=True
+    # )
+
+    with st.expander("View Parsed JSON", expanded=True):
+        st.json(ai_diag, expanded=1)
 
     # STEP 4: DIAGNOSTIC EXPERIMENT (NEXT TEST)
     st.markdown('<div class="step-header"><div class="step-number">4</div><div class="step-number-title"></div><div class="step-title">Diagnostic Experiment & Command Utility Score</div></div>', unsafe_allow_html=True)
